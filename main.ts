@@ -1,14 +1,19 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// A newly coined word and its one-line definition, written fresh for this entry.
-const LINE =
-  "tabnado (n.) — the swirling pile of forty-seven browser tabs you refuse to close because one of them might be important.";
+// A brand-new word with its definition, coined here for this bounty.
+const DEFINITION =
+  "tabnado (n.) — the spiral of thirty-one browser tabs you refuse to close, in case one of them turns out to be the important one.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-// Gate self-check: the entry must be 1–140 UTF-8 characters, not only whitespace.
-if (LINE.length < 1 || LINE.length > 140 || LINE.trim().length === 0) {
-  throw new Error(`entry line must be 1-140 characters, got ${LINE.length}`);
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+if (
+  DEFINITION.length < 1 ||
+  DEFINITION.length > 140 ||
+  DEFINITION.trim().length === 0
+) {
+  throw new Error(
+    `entry must be 1-140 characters, got ${DEFINITION.length}`,
+  );
 }
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), DEFINITION, "utf8");
